@@ -60,13 +60,27 @@ This project requires the following system packages:
 Ubuntu:
 
 ```bash
-apt install libgl1-mesa-dev python3.10 python3-venv unzip
+apt install python3.10 python3-venv unzip
 ```
 
 Arch Linux:
 
 ```bash
-yay -S mesa python310 unzip
+yay -S python310 unzip
+```
+
+If NVIDIA driver is not available, install Mesa as an alternative runtime:
+
+Ubuntu:
+
+```bash
+apt install libgl1-mesa-dev
+```
+
+Arch Linux:
+
+```bash
+yay -S mesa
 ```
 
 This project was developed on Ubuntu and tested on both Ubuntu and Arch Linux. Other Linux distributions, macOS, or Windows Subsystem for Linux (WSL) may also work with additional setup. However, these platforms are not officially supported.
