@@ -60,7 +60,9 @@ This project requires the following system packages:
 Ubuntu:
 
 ```bash
-apt install python3.10 python3-venv unzip
+add-apt-repository ppa:deadsnakes/ppa
+apt update
+apt install python3.10-full python3-venv
 ```
 
 Arch Linux:
