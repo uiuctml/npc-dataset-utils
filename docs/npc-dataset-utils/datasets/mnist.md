@@ -91,6 +91,14 @@ dataset_prefix = "mnist"
 dataset_file_extension_images = ".png"
 ```
 
+By default, `mnist.py` loads the existing dataset configuration under `npc/npc-dataset-utils/configs/npc-dataset-utils` instead of generating new random addition pairs. This behavior ensures that the pair-matching step performed during dataset processing is deterministic and that the processed instances can be consistently reproduced across different environments.
+
+To generate new random addition pairs, update the following parameter in `header.py`:
+
+```python
+mnist_load = False
+```
+
 Next, process and configure the dataset:
 
 ```bash
@@ -102,7 +110,7 @@ The original dataset instances, extracted from the archived instance files, are 
 
 The processed dataset instances are stored under `npc/datasets/mnist/instances/processed`.
 
-The generated dataset configuration is stored as `npc/npc-dataset-utils/configs/npc-dataset-utils/mnist.json`. Note that the generated configuration differs from the default since the pair-matching step performed during dataset processing is randomized and not saved to file.
+The generated dataset configuration, which also captures the pairings of the original instances, is stored as `npc/npc-dataset-utils/configs/npc-dataset-utils/mnist.json`.
 
 Optionally, write-protect `npc/datasets/mnist/instances/original` to preserve the original instance files:
 
@@ -112,7 +120,14 @@ chmod -Rv a-w npc/datasets/mnist/instances/original
 
 ## Dataset Splits
 
-Unlike other datasets, the MNIST Addition dataset requires generating a new split configuration after processing, since the pair-matching step performed during dataset processing is randomized and not saved to file. Therefore, the default MNIST dataset split configuration provided under `npc/npc-dataset-utils/configs/npc-dataset-utils` cannot be reused and must be regenerated from the newly processed dataset.
+The processed instances of the dataset can be split into training, validation, and testing subsets:
+
+```bash
+cd npc/npc-dataset-utils/src/npc-dataset-utils
+./split.py
+```
+
+The generated splits are stored under `npc/datasets/mnist/splits/instances`. These splits are created as symlinks pointing to the processed instances.
 
 By default, `split.py` loads the existing split configuration under `npc/npc-dataset-utils/configs/npc-dataset-utils` instead of generating new ones. This behavior ensures that the splits are deterministic and can be consistently reproduced across different environments. To generate new random splits, update the following parameters in `header.py`:
 
@@ -123,14 +138,7 @@ split_save = True
 
 With the above parameters, `split.py` generates, compresses, and saves the new split configuration as `npc/npc-dataset-utils/configs/npc-dataset-utils/mnist_split.json.gz`. Additional aspects of split.py, e.g., split percentages, may also be customized via parameters in `header.py`.
 
-After updating the parameters, the processed instances of the dataset can be split into training, validation, and testing subsets:
-
-```bash
-cd npc/npc-dataset-utils/src/npc-dataset-utils
-./split.py
-```
-
-The generated splits are stored under `npc/datasets/mnist/splits/instances`. These splits are created as symlinks pointing to the processed instances.
+Note that if new random addition pairs are generated during dataset processing with `mnist_load = False`, a new split configuration must also be generated using the above parameters, since the existing split configuration corresponds to the existing dataset configuration.
 
 ## PC Datasets
 
