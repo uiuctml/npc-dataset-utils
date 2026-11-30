@@ -110,14 +110,24 @@ With the above parameters, `split.py` generates, compresses, and saves the new s
 
 ## PC Datasets
 
-After the dataset has been split, generate the PC datasets, which are used by the `learnspn` project to construct PCs, as follows:
+After the dataset has been split, prepare the PC datasets, which are used by the `learnspn` project to construct PCs.
+
+By default, `pc.py` loads the existing PC datasets under `npc/npc-dataset-utils/data/npc-dataset-utils/pc` instead of generating new ones. This behavior ensures that the PC datasets are deterministic and can be consistently reproduced across different environments. To generate new PC datasets, update the following parameter in `header.py`:
+
+```python
+pc_load = False
+```
+
+Note that if a new dataset configuration or split configuration has been generated, new PC datasets must also be generated, since the existing PC datasets correspond to the existing dataset and split configurations.
+
+Next, prepare the PC datasets:
 
 ```bash
 cd npc/npc-dataset-utils/src/npc-dataset-utils
 ./pc.py
 ```
 
-The generated PC datasets are stored under `npc/datasets/celeba/splits/pc`.
+The resulting PC datasets are stored under `npc/datasets/celeba/splits/pc`.
 
 ## Final Directory Structure
 
